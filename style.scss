@@ -49,7 +49,8 @@ body {
 
         @media (max-width: 860px) {
             grid-template-columns: 1fr;
-            padding-bottom: 72px;
+            // padding-bottom: 72px;
+            gap: 20px;
         }
     }
 
@@ -88,7 +89,7 @@ body {
         position: relative;
         z-index: 2;
         width: min(440px, 100%);
-        aspect-ratio: 440 / 560; // вертикальный формат арки
+        aspect-ratio: 440 / 560;
         border-radius: 50% 50% 0 0 / 32% 32% 0 0;
         overflow: hidden;
         border: 6px solid $color-sand;
@@ -104,32 +105,32 @@ body {
         }
     }
 
-    &__ring {
-        position: absolute;
-        z-index: 1;
-        inset: 18px -18px -18px 18px;
-        border: 2px solid rgba(196, 98, 58, 0.6);
-        border-radius: 50% 50% 0 0 / 32% 32% 0 0;
-        transform: rotate(-2deg);
-    }
+    // &__ring {
+    //     position: absolute;
+    //     z-index: 1;
+    //     inset: 18px -18px -18px 18px;
+    //     border: 2px solid rgba(196, 98, 58, 0.6);
+    //     border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+    //     transform: rotate(-2deg);
+    // }
 
-    &__dot {
-        position: absolute;
-        z-index: 3;
-        top: -14px;
-        right: 6%;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: $color-terracotta;
-        box-shadow: 0 0 0 10px rgba(196, 98, 58, 0.18);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+    // &__dot {
+    //     position: absolute;
+    //     z-index: 3;
+    //     top: -14px;
+    //     right: 6%;
+    //     width: 44px;
+    //     height: 44px;
+    //     border-radius: 50%;
+    //     background: $color-terracotta;
+    //     box-shadow: 0 0 0 10px rgba(196, 98, 58, 0.18);
+    //     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    // }
 
-    &__dot:hover {
-        transform: scale(1.1);
-        box-shadow: 0 22px 48px rgba(47, 74, 60, 0.18);
-    }
+    // &__dot:hover {
+    //     transform: scale(1.1);
+    //     box-shadow: 0 22px 48px rgba(47, 74, 60, 0.18);
+    // }
 
 }
 
@@ -354,7 +355,6 @@ body {
         }
     }
 
-    // Описание события
     &__desc {
         flex: 1;
         padding: 8px 12px;
