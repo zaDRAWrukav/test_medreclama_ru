@@ -1,0 +1,396 @@
+$color-terracotta: #c4623a;
+$color-sand: #f6efe6;
+$color-sand-50: #f6efe67f;
+$color-paper: #fdfaf5;
+$color-green-dark: #2f4a3c;
+$color-green-mist: #8ba888;
+$color-ink: #33302c;
+$color-line: #e5dccb;
+
+$radius-lg: 28px;
+$radius-sm: 12px;
+
+$font-heading: 'Playfair Display', 'Georgia', serif;
+$font-body: 'Inter', 'Segoe UI', sans-serif;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $font-body;
+    color: $color-ink;
+    background: $color-paper;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.hero {
+    background: $color-green-dark;
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+
+    &__inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 72px 24px 96px;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        align-items: center;
+        gap: 48px;
+
+        @media (max-width: 860px) {
+            grid-template-columns: 1fr;
+            padding-bottom: 72px;
+        }
+    }
+
+    &__eyebrow {
+        font-size: 14px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: $color-sand;
+        margin-bottom: 12px;
+    }
+
+    &__title {
+        font-family: $font-heading;
+        font-size: clamp(48px, 8vw, 96px);
+        font-weight: 500;
+        color: #fff;
+    }
+
+    &__subtitle {
+        margin-top: 14px;
+        max-width: 480px;
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    &__art {
+        position: relative;
+        justify-self: center;
+
+        @media (max-width: 860px) {
+            margin-top: 8px;
+        }
+    }
+
+    &__arch {
+        position: relative;
+        z-index: 2;
+        width: min(440px, 100%);
+        aspect-ratio: 440 / 560; // вертикальный формат арки
+        border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+        overflow: hidden;
+        border: 6px solid $color-sand;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        transform: rotate(-2deg);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: saturate(0.95) sepia(0.08);
+        }
+    }
+
+    &__ring {
+        position: absolute;
+        z-index: 1;
+        inset: 18px -18px -18px 18px;
+        border: 2px solid rgba(196, 98, 58, 0.6);
+        border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+        transform: rotate(-2deg);
+    }
+
+    &__dot {
+        position: absolute;
+        z-index: 3;
+        top: -14px;
+        right: 6%;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: $color-terracotta;
+        box-shadow: 0 0 0 10px rgba(196, 98, 58, 0.18);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    &__dot:hover {
+        transform: scale(1.1);
+        box-shadow: 0 22px 48px rgba(47, 74, 60, 0.18);
+    }
+
+}
+
+.tour-parts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-top: -48px;
+    position: relative;
+    z-index: 3;
+
+    @media (max-width: 860px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.part-card {
+    background: $color-sand;
+    border-radius: $radius-lg;
+    padding: 40px 36px;
+    box-shadow: 0 16px 40px rgba(47, 74, 60, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 48px rgba(47, 74, 60, 0.18);
+    }
+
+    &__badge {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: $color-green-dark;
+        color: #fff;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+    }
+
+    &__title {
+        font-family: $font-heading;
+        font-size: 34px;
+        font-weight: 500;
+        color: $color-green-dark;
+    }
+
+    &__dates {
+        margin: 8px 0 20px;
+        font-size: 15px;
+        font-weight: 600;
+        color: $color-terracotta;
+        letter-spacing: 0.04em;
+    }
+
+    &__text {
+        font-size: 16px;
+        margin-bottom: 14px;
+    }
+
+    &__program-title {
+        margin: 26px 0 12px;
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: $color-green-mist;
+    }
+
+    &__program {
+        list-style: none;
+
+        li {
+            position: relative;
+            padding-left: 26px;
+            margin-bottom: 10px;
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: 4px;
+                top: 0.65em;
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: $color-terracotta;
+            }
+        }
+    }
+
+    &__teacher {
+        margin-top: 26px;
+        padding-top: 20px;
+        border-top: 1px solid $color-line;
+        font-family: $font-heading;
+        font-size: 20px;
+        color: $color-green-dark;
+
+        span {
+            display: block;
+            font-family: $font-body;
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: $color-terracotta;
+            margin-bottom: 4px;
+        }
+    }
+}
+
+.schedule {
+    margin: 72px 0;
+    background: #fff;
+    border: 1px solid $color-line;
+    border-radius: $radius-lg;
+    padding: 36px;
+
+    @media (max-width: 877px) {
+        padding: 28px;
+        border-radius: 28px;
+    }
+
+    @media (max-width: 640px) {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    @media (max-width: 560px) {
+        padding: 16px;
+        border-radius: 16px;
+
+    }
+
+
+    &__title {
+        font-family: $font-heading;
+        font-size: 32px;
+        font-weight: 500;
+        color: $color-green-dark;
+        margin-bottom: 36px;
+
+        @media (max-width: 877px) {
+            font-size: 28px;
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 640px) {
+            font-size: 20px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 560px) {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+    }
+
+    &__timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        position: relative;
+
+        // &::before {
+        //   content: '';
+        //   position: absolute;
+        //   top: 0;
+        //   bottom: 0;
+        //   left: calc(50% - 1px);
+        //   width: 2px;
+        //   background: $color-line;
+        // }
+    }
+
+    &__item {
+        display: grid;
+        grid-template-columns: 40% 1fr;
+        align-items: center;
+        gap: 30px;
+        position: relative;
+        z-index: 2;
+        padding: 5px;
+
+        &:hover {
+            background: $color-sand-50;
+            border-radius: $radius-sm;
+        }
+
+        @media (max-width: 1000px) {
+            grid-template-columns: 40% 1fr;
+            gap: 20px;
+
+        }
+
+        @media (max-width: 860px) {
+            grid-template-columns: 40% 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 560px) {
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+    }
+
+    &__date {
+        font-family: $font-heading;
+        font-size: 18px;
+        color: $color-terracotta;
+        text-align: left;
+        line-height: 1.1;
+
+        @media (max-width: 877px) {
+            font-size: 14px;
+        }
+
+        @media (max-width: 660px) {
+            font-size: 12px;
+        }
+
+        @media (max-width: 560px) {
+            font-size: 10px;
+        }
+    }
+
+    // Описание события
+    &__desc {
+        flex: 1;
+        padding: 8px 12px;
+        background: $color-sand;
+        border-radius: $radius-sm;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        font-size: 15px;
+        line-height: 1.5;
+
+        border: 1px solid rgba($color-ink, 0.06);
+
+        @media (max-width: 877px) {
+            font-size: 14px;
+        }
+
+        @media (max-width: 660px) {
+            font-size: 12px;
+        }
+
+        @media (max-width: 560px) {
+            font-size: 10px;
+        }
+
+
+    }
+}
+
+.footer {
+    background: $color-green-dark;
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+
+    &__link {
+        color: $color-line;
+    }
+}
